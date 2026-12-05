@@ -242,7 +242,7 @@ function Precos() {
           const novo = calcularPrecoComDesconto(precoAtual, tipoDesconto, valNum);
           novosPrecos[q] = money(novo);
         } else {
-          novosPrecos[q] = r.precos[q];
+          novosPrecos[q] = r.precos[q] ?? "";
         }
       }
       return { ...r, precos: { ...r.precos, ...novosPrecos } };

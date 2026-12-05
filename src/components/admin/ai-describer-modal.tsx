@@ -58,7 +58,7 @@ export function AiDescriberModal({
     setTimeout(() => {
       const resultado = gerarDescricaoIA({
         nomeProduto: nomeProduto || "Produto Líder Atacado",
-        codigoModelo,
+        ...(codigoModelo !== undefined ? { codigoModelo } : {}),
         tipoTecido: tecidoOverride || tipoTecido,
         tomVoz,
         destacarMargemLucro,

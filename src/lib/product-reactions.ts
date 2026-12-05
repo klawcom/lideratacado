@@ -167,7 +167,10 @@ export function obterReacaoDestaque(produtoId: string): {
     }
   }
 
-  const config = REACTION_CONFIGS.find((r) => r.id === maxId) || REACTION_CONFIGS[4];
+  const config = REACTION_CONFIGS.find((r) => r.id === maxId);
+  if (!config) {
+    return { id: "fogo", emoji: "🔥", label: "Em Alta", count: contagens.fogo };
+  }
   return {
     id: config.id,
     emoji: config.emoji,

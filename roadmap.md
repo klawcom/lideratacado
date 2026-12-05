@@ -1,5 +1,11 @@
 # Integração InfinitePay
 
+## Recuperação da loja — erro 1016
+
+- [x] Identificar a causa: Lovable Cloud pausado, com falha nas consultas do catálogo.
+- [ ] Reativar Lovable Cloud e verificar a página inicial — depende de autorização do proprietário.
+- [ ] Corrigir e testar os erros de compilação encontrados nos registros da versão atual.
+
 - [x] Diagnosticar e corrigir a falha de geração do link do pedido existente, preservando a confirmação segura.
 - [x] Aplicar as cores InfinitePay aos controles de pagamento e verificar celular/computador.
 

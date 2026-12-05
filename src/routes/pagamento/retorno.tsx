@@ -187,10 +187,10 @@ function RetornoPagamento() {
                   </Button>
                 }
                 pedidoInfo={{
-                  numero: numero ?? undefined,
-                  clienteNome: pedido?.cliente?.nome,
-                  cidade: pedido?.entrega?.cidade,
-                  estado: pedido?.entrega?.estado,
+                  ...(numero != null ? { numero } : {}),
+                  ...(pedido?.cliente?.nome !== undefined ? { clienteNome: pedido.cliente.nome } : {}),
+                  ...(pedido?.entrega?.cidade !== undefined ? { cidade: pedido.entrega.cidade } : {}),
+                  ...(pedido?.entrega?.estado !== undefined ? { estado: pedido.entrega.estado } : {}),
                 }}
               />
             </div>

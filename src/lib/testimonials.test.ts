@@ -78,7 +78,7 @@ describe("testimonials module", () => {
     expect(novo.verificado).toBe(true);
 
     const todos = obterTodosDepoimentos();
-    expect(todos[0].id).toBe(novo.id);
+    expect(todos[0]?.id).toBe(novo.id);
     expect(todos.length).toBe(DEPOIMENTOS_INICIAIS.length + 1);
   });
 

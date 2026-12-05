@@ -59,12 +59,15 @@ export function TestimonialDialog({
   const [internalOpen, setInternalOpen] = useState(false);
   const isControlled = controlledOpen !== undefined;
   const isOpen = isControlled ? controlledOpen : internalOpen;
-  const setIsOpen = isControlled ? setControlledOpen : setInternalOpen;
+  const setIsOpen = (nextOpen: boolean) => {
+    if (isControlled) setControlledOpen?.(nextOpen);
+    else setInternalOpen(nextOpen);
+  };
 
   const [nome, setNome] = useState(pedidoInfo?.clienteNome || "");
   const [cidade, setCidade] = useState(pedidoInfo?.cidade || "");
   const [estado, setEstado] = useState(pedidoInfo?.estado || "SP");
-  const [tipoCliente, setTipoCliente] = useState(PERFIS[0]);
+  const [tipoCliente, setTipoCliente] = useState(PERFIS[0] ?? "");
   const [nota, setNota] = useState(5);
   const [hoverNota, setHoverNota] = useState(0);
   const [texto, setTexto] = useState("");

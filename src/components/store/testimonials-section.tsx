@@ -327,7 +327,7 @@ export function TestimonialsSection({ whatsappLoja }: TestimonialsSectionProps) 
         open={modalAberto}
         onOpenChange={setModalAberto}
         onDepoimentoAdicionado={handleDepoimentoAdicionado}
-        whatsappLoja={whatsappLoja}
+        {...(whatsappLoja !== undefined ? { whatsappLoja } : {})}
       />
     </section>
   );
