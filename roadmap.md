@@ -3,8 +3,8 @@
 ## Recuperação da loja — erro 1016
 
 - [x] Identificar a causa: Lovable Cloud pausado, com falha nas consultas do catálogo.
-- [ ] Reativar Lovable Cloud e verificar a página inicial — depende de autorização do proprietário.
-- [ ] Corrigir e testar os erros de compilação encontrados nos registros da versão atual.
+- [ ] Reativar Lovable Cloud e verificar a página inicial — autorizado pelo proprietário; a reativação foi recusada por falta de créditos Cloud no workspace.
+- [x] Corrigir e testar os erros de compilação encontrados nos registros da versão atual: build OK e 10 testes passaram.
 
 - [x] Diagnosticar e corrigir a falha de geração do link do pedido existente, preservando a confirmação segura.
 - [x] Aplicar as cores InfinitePay aos controles de pagamento e verificar celular/computador.
