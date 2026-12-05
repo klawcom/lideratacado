@@ -1,5 +1,13 @@
 # Integração InfinitePay
 
+## Migração para serviço gratuito
+
+- [x] Verificar dependências da loja e disponibilidade da origem — Lovable Cloud continua pausado.
+- [ ] Obter exportação do banco e cópia das mídias — exportação oficial exige a origem ativa; aguarda backup do proprietário ou recuperação do acesso.
+- [ ] Definir e conectar contas de destino com cotas gratuitas compatíveis — aguarda acesso do proprietário; não prometer gratuidade fora das cotas.
+- [ ] Transferir dados, mídias, login e integrações sem alterar preços, qualidade dos arquivos ou confirmação de pagamentos.
+- [ ] Testar catálogo, painel, pedidos e pagamentos antes de mudar o domínio; não remover a origem antes da validação.
+
 ## Recuperação da loja — erro 1016
 
 - [x] Identificar a causa: Lovable Cloud pausado, com falha nas consultas do catálogo.
