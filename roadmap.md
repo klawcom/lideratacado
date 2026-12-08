@@ -8,6 +8,7 @@ Evidências coletadas em 08/12/2026:
 - Menor instância (pico): 0,0774 crédito/hora — cerca de 1,86/dia e 55,7/30 dias contínuos. Tráfego: 0,45 crédito/GB (4,91 GB em ~2 dias).
 - Documentos: Lovable mantém backups diários do banco por cerca de 14 dias; projeto pausado não pode ser acessado nem exportado — é preciso acordá-lo primeiro. Backup pausado continua consumindo créditos de armazenamento.
 - Mídias (~2,2 GB) não cabem em 1 GB de armazenamento gratuito; 10 GB do Cloudflare R2 comportam e não cobram tráfego.
+- O repositório guarda `configuracoes` (WhatsApp 5566996444461, mínimo 10 peças, textos institucional/FAQ/trocas/privacidade, cor #C9A227) e as duas categorias de demonstração. Os 21 PIMA reais, as ~1.978 mídias, os preços 46/45/43/42, os pedidos e os cadastros existem só no banco pausado.
 
 - [x] Verificar dependências da loja e disponibilidade da origem — Lovable Cloud continua pausado.
 - [ ] Decidir entre acordar o banco (exige créditos Cloud) e aceitar reconstruir sem pedidos/cadastros — janela de backup de cerca de 14 dias pode fechar nos próximos dias.
