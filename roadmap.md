@@ -2,7 +2,15 @@
 
 ## Migração para serviço gratuito
 
+Evidências coletadas em 08/12/2026:
+- Banco pausado; última atividade registrada do backend em 27/11/2026.
+- Cota Cloud do período (17/11 a 17/12): 70 créditos concedidos, 55,50 usados, 0,00 disponível para Cloud.
+- Menor instância (pico): 0,0774 crédito/hora — cerca de 1,86/dia e 55,7/30 dias contínuos. Tráfego: 0,45 crédito/GB (4,91 GB em ~2 dias).
+- Documentos: Lovable mantém backups diários do banco por cerca de 14 dias; projeto pausado não pode ser acessado nem exportado — é preciso acordá-lo primeiro. Backup pausado continua consumindo créditos de armazenamento.
+- Mídias (~2,2 GB) não cabem em 1 GB de armazenamento gratuito; 10 GB do Cloudflare R2 comportam e não cobram tráfego.
+
 - [x] Verificar dependências da loja e disponibilidade da origem — Lovable Cloud continua pausado.
+- [ ] Decidir entre acordar o banco (exige créditos Cloud) e aceitar reconstruir sem pedidos/cadastros — janela de backup de cerca de 14 dias pode fechar nos próximos dias.
 - [ ] Obter exportação do banco e cópia das mídias — exportação oficial exige a origem ativa; aguarda backup do proprietário ou recuperação do acesso.
 - [ ] Definir e conectar contas de destino com cotas gratuitas compatíveis — aguarda acesso do proprietário; não prometer gratuidade fora das cotas.
 - [ ] Transferir dados, mídias, login e integrações sem alterar preços, qualidade dos arquivos ou confirmação de pagamentos.
