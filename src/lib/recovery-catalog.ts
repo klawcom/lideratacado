@@ -1,4 +1,5 @@
-import type { Config } from "./catalog.functions";
+import type { Config, MidiaRow } from "./catalog.functions";
+import { buildRecoveryMidias, RECOVERY_MEDIA_BASE_URL, RECOVERY_MEDIA_COUNTS } from "./recovery-media";
 
 // Temporary, explicit switch: never silently replace live data on a network failure.
 export const RECOVERY_MODE = true;
@@ -9,10 +10,34 @@ export const RECOVERY_PRICES = [
   { quantidade_minima: 30, preco_peca: 43 },
   { quantidade_minima: 50, preco_peca: 42 },
 ];
-export const RECOVERY_MODELS = Array.from({ length: 21 }, (_, i) => ({
-  codigo: `PIMA-${String(i + 1).padStart(2, "0")}`,
-  nome: `Cotton Pima — PIMA-${String(i + 1).padStart(2, "0")}`,
-}));
+
+export type RecoveryModel = {
+  codigo: string;
+  nome: string;
+  imagemCapa: string;
+  fotos: number;
+  videos: number;
+  midias: MidiaRow[];
+};
+
+export const RECOVERY_MODELS: RecoveryModel[] = Array.from({ length: 21 }, (_, i) => {
+  const codigo = `PIMA-${String(i + 1).padStart(2, "0")}`;
+  const counts = RECOVERY_MEDIA_COUNTS[codigo] ?? { fotos: 0, videos: 0 };
+  return {
+    codigo,
+    nome: `Cotton Pima — ${codigo}`,
+    imagemCapa: `${RECOVERY_MEDIA_BASE_URL}/products/${codigo}/01.webp`,
+    fotos: counts.fotos,
+    videos: counts.videos,
+    midias: buildRecoveryMidias(codigo),
+  };
+});
+
+export function findRecoveryModel(codigo?: string | null): RecoveryModel | undefined {
+  if (!codigo) return undefined;
+  const normalized = codigo.trim().toUpperCase();
+  return RECOVERY_MODELS.find((m) => m.codigo === normalized);
+}
 
 export function recoverySiteData() {
   const config: Config = {

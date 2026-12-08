@@ -36,6 +36,8 @@ COTTON PIMA
 COTTON PIMA/
 _otimizado
 _otimizado/
+_otimizado.zip
+*.zip
 _importacao
 _importacao/
 # .env holds only public (publishable) backend settings and must stay in the repo,

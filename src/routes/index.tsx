@@ -65,6 +65,9 @@ const FAQS_HOME = [
 ];
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { modelo?: string | undefined } => ({
+    modelo: typeof search["modelo"] === "string" ? search["modelo"] : undefined,
+  }),
   loader: async ({ context }) => {
     const [site] = await Promise.all([
       context.queryClient.ensureQueryData(siteQuery()),
@@ -75,7 +78,7 @@ export const Route = createFileRoute("/")({
   head: ({ loaderData }) => {
     const origin = resolveOrigin(loaderData?.origin);
     if (RECOVERY_MODE) return {
-      meta: seo({ title: "Catálogo Cotton Pima | Líder Atacado", description: "Consulte 21 modelos Cotton Pima no atacado. Seleção a partir de 10 peças, preços por quantidade e atendimento pelo WhatsApp. Fotos e estoque a confirmar.", origin, path: "/" }),
+      meta: seo({ title: "Catálogo Cotton Pima | Líder Atacado", description: "Veja fotos e vídeos dos 21 modelos Cotton Pima no atacado a partir de 10 peças, com preços por quantidade e atendimento pelo WhatsApp.", origin, path: "/" }),
       links: canonical(origin, "/"),
     };
     const faqJsonLd = {
@@ -124,8 +127,26 @@ export const Route = createFileRoute("/")({
       ],
     };
   },
-  component: () => RECOVERY_MODE ? <RecoveryCatalog /> : <Home />,
+  component: HomeRouteComponent,
 });
+
+function HomeRouteComponent() {
+  const { modelo } = Route.useSearch();
+  const navigate = Route.useNavigate();
+
+  if (RECOVERY_MODE) {
+    return (
+      <RecoveryCatalog
+        modeloCodigo={modelo}
+        onSelecionarModelo={(codigo) => {
+          void navigate({ to: "/", search: codigo ? { modelo: codigo } : {} });
+        }}
+      />
+    );
+  }
+
+  return <Home />;
+}
 
 const VANTAGENS = [
   {
