@@ -7,6 +7,7 @@ import {
   useRouterState,
   HeadContent,
   Scripts,
+  redirect,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
@@ -22,6 +23,7 @@ import { SiteFooter } from "@/components/store/site-footer";
 import { VisitorTracker } from "@/components/store/visitor-tracker";
 import { Toaster } from "@/components/ui/sonner";
 import { resolveOrigin, schemaOrganization, schemaWebSite } from "@/lib/seo";
+import { RECOVERY_MODE } from "@/lib/recovery-catalog";
 
 function NotFoundComponent() {
   const { data } = useQuery(siteQuery());
@@ -105,6 +107,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  beforeLoad: ({ location }) => {
+    if (RECOVERY_MODE && location.pathname !== "/") throw redirect({ to: "/" });
+  },
   loader: ({ context }) => context.queryClient.ensureQueryData(siteQuery()),
   head: ({ loaderData }) => {
     const origin = resolveOrigin(loaderData?.origin);
@@ -228,6 +233,14 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+
+  if (RECOVERY_MODE) return (
+    <QueryClientProvider client={queryClient}>
+      <AccentStyle />
+      <main className="min-h-screen bg-background text-foreground"><Outlet /></main>
+      <Toaster position="top-center" richColors />
+    </QueryClientProvider>
+  );
 
   return (
     <QueryClientProvider client={queryClient}>

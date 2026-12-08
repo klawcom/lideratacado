@@ -147,3 +147,14 @@ export function montarMensagemPedido(p: MensagemPedido): string {
 export function linkWhatsapp(numeroLoja: string, mensagem: string): string {
   return `https://wa.me/${numeroLoja.replace(/\D+/g, "")}?text=${encodeURIComponent(mensagem)}`;
 }
+
+/** An inquiry only: no invented order number, saved-order claim or purchase event. */
+export function montarConsultaCatalogo(itens: { nome: string; qtd: Qtd; pecas: number; preco: number; valor: number }[], totalPecas: number, total: number): string {
+  return [
+    "Olá, Líder Atacado! Gostaria de consultar esta seleção:",
+    ...itens.map((it) => `${it.nome}\n${tamanhosLinha(it.qtd)}\n${it.pecas} peças × R$ ${money(it.preco)} = R$ ${money(it.valor)}`),
+    `Total: ${totalPecas} peças — R$ ${money(total)} (sem frete).`,
+    "Cores sortidas, conforme disponibilidade do estoque. Não é possível escolher cores.",
+    "Por favor, confirme as fotos, a disponibilidade, o frete e o pagamento. Esta seleção ainda não é um pedido confirmado.",
+  ].join("\n\n");
+}

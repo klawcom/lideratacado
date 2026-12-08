@@ -4,6 +4,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { z } from "zod";
 import type { Tables } from "@/integrations/supabase/types";
 import { mediaUrl } from "./media";
+import { RECOVERY_MODE, recoverySiteData } from "./recovery-catalog";
 
 export type Config = Tables<"configuracoes">;
 export type MidiaRow = Pick<
@@ -177,7 +178,7 @@ export const getSiteData = createServerFn({ method: "GET" }).handler(async () =>
 });
 
 export const siteQuery = () =>
-  queryOptions({ queryKey: ["site"], queryFn: () => getSiteData(), staleTime: 15_000 });
+  queryOptions({ queryKey: ["site"], queryFn: () => RECOVERY_MODE ? Promise.resolve(recoverySiteData()) : getSiteData(), staleTime: 15_000 });
 
 export const getHome = createServerFn({ method: "GET" }).handler(async () => {
   const { publicDb } = await import("./public-db.server");
@@ -220,7 +221,7 @@ export const getHome = createServerFn({ method: "GET" }).handler(async () => {
   });
 });
 
-export const homeQuery = () => queryOptions({ queryKey: ["home"], queryFn: () => getHome() });
+export const homeQuery = () => queryOptions({ queryKey: ["home"], queryFn: () => RECOVERY_MODE ? Promise.resolve([]) : getHome() });
 
 export const getCategoria = createServerFn({ method: "GET" })
   .validator((d: { slug: string }) => z.object({ slug: z.string().min(1).max(200) }).parse(d))

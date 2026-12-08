@@ -33,6 +33,8 @@ import { whatsappLinkNumber } from "@/lib/format";
 import { analytics } from "@/lib/analytics";
 import heroWide from "@/assets/hero-wide.webp";
 import heroMobile from "@/assets/hero-mobile.webp";
+import { RECOVERY_MODE } from "@/lib/recovery-catalog";
+import { RecoveryCatalog } from "@/components/store/recovery-catalog";
 
 const FAQS_HOME = [
   {
@@ -72,6 +74,10 @@ export const Route = createFileRoute("/")({
   },
   head: ({ loaderData }) => {
     const origin = resolveOrigin(loaderData?.origin);
+    if (RECOVERY_MODE) return {
+      meta: seo({ title: "Catálogo Cotton Pima | Líder Atacado", description: "Consulte 21 modelos Cotton Pima no atacado. Seleção a partir de 10 peças, preços por quantidade e atendimento pelo WhatsApp. Fotos e estoque a confirmar.", origin, path: "/" }),
+      links: canonical(origin, "/"),
+    };
     const faqJsonLd = {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -118,7 +124,7 @@ export const Route = createFileRoute("/")({
       ],
     };
   },
-  component: Home,
+  component: () => RECOVERY_MODE ? <RecoveryCatalog /> : <Home />,
 });
 
 const VANTAGENS = [
